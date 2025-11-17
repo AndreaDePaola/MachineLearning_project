@@ -3,14 +3,12 @@ This is my first machine learing project developed during my AI bachelor.
 
 ## Overview
 
-Questo progetto utilizza una porzione dei dati pubblici della collaborazione CMS (RunB 2010, MultiJet primary dataset) per costruire un modello di machine learning in grado di classificare il numero di jet presenti in un evento.
-Dato che nJets è una variabile di conteggio, ho scelto di convertirla in un problema di classificazione binaria, così da concentrarmi sulle tecniche di modellazione più che sulla complessità della multiclass.
+This project uses a portion of the public data from the CMS collaboration (RunB 2010, MultiJet primary dataset) to build a machine learning model capable of classifying the number of jets ($\text{nJets}$) present in an event. Given that $\text{nJets}$ is a count variable, it has been converted into a binary classification problem to focus on advanced modeling techniques rather than the inherent complexity of multiclass classification.
 
 ## Dataset
 
-I dati provengono dagli open data del CERN e includono variabili cinematiche come MR, Rsq, le quattro-componenti dei megajet, HT, MET, il numero totale di jet e il numero di b-tagged jet.
-La descrizione completa del formato è disponibile nella documentazione ufficiale del dataset.
+The data originates from CERN open data and includes key kinematic variables such as MR, Rsq, the four-components of the megajets, HT, MET, the total number of jets ($\text{nJets}$), and the number of $\text{b}$-tagged jets ($\text{nBTags}$). A complete description of the data format is available in the official dataset documentation.
 
-## Obiettivo
+## Objective
 
-L’obiettivo del progetto è prevedere se un evento contiene un “alto” o “basso” numero di jet (in base alla soglia definita nel preprocessing).
+The main objective of the project is to predict whether an event contains 2 or 2 jets, based on a specific threshold that will be defined during the initial preprocessing stage.

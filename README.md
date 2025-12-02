@@ -11,4 +11,4 @@ The data originates from CERN open data and includes key kinematic variables suc
 
 ## Objective
 
-The main objective of the project is to predict whether an event contains 2 or 3 jets, based on a specific threshold that will be defined during the initial preprocessing stage.
+The main objective of the project is to predict whether an event contains 2 or <=3 jets.

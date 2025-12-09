@@ -31,7 +31,9 @@ The workflow starts from a real collision dataset taken from Kaggle `https://www
   Megajets (𝐸,𝑃𝑥,𝑃𝑦,𝑃𝑧): The four-momentum vectors (energy and momentum) of the two main jet groupings (leading and subleading megajet).
 
   - Global metrics:
-  Includes 𝐻𝑇 (scalar sum of transverse momenta), MET (missing transverse energy), and the count of jets (nJets) and jets originating from bottom quarks (nBJets).
+     - 𝐻𝑇 (scalar sum of transverse momenta)
+     - MET (missing transverse energy)
+     - the count of jets (nJets) and jets originating from bottom quarks (nBJets).
 
 - Originl aim of the experiment:
   Detection of invisible particles: Supersymmetry predicts the existence of particles that do not interact with the detector (such as potential Dark Matter candidates). Physicists use MET (Missing Transverse Energy) and the variable $R^2$ to infer the presence of these invisible particles by observing the energy imbalance in the event.

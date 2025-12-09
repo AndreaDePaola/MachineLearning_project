@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project implements a complete Machine Learning pipeline applied to High-Energy Physics (HEP), with the aim of predicting the `nJets`mcolumn, the number of jets with transverse momentum above 40 GeV. To focus better on a binary classification project rather than addressing the challenges of a complicated and highly unbalanced multiclass classification problem, I assigned label 0 to events with 2 nJets, while label 1 to events with nJets ≥ 3.
+This project implements a complete Machine Learning pipeline applied to High-Energy Physics (HEP), with the aim of predicting the `nJets` column, the number of jets with transverse momentum above 40 GeV. To focus better on a binary classification project rather than addressing the challenges of a complicated and highly unbalanced multiclass classification problem, I assigned label 0 to events with 2 nJets, while label 1 to events with nJets ≥ 3.
 .
 
 The workflow starts from a real collision dataset (energy, momentum, jet directions), applies rigorous physical preprocessing (invariant mass calculation, outlier filtering, corrupt variable removal), then builds an ML pipeline comprising:

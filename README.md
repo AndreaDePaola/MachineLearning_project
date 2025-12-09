@@ -25,7 +25,7 @@ The workflow starts from a real collision dataset taken from Kaggle `https://www
 
   - “Razor” variables (Advanced Physics):
     - 𝑀𝑅: An estimate of the overall mass scale. If the produced particles had no mass, this value would correspond to the mass of the heavy “parent” particle.
-    - 𝑅^2: A dimensionless variable that quantifies how the energy is distributed and how much imbalance exists between visible and invisible particles.
+    - R^2: A dimensionless variable that quantifies how the energy is distributed and how much imbalance exists between visible and invisible particles.
       
   - Jet kinematics:
   Megajets (𝐸,𝑃𝑥,𝑃𝑦,𝑃𝑧): The four-momentum vectors (energy and momentum) of the two main jet groupings (leading and subleading megajet).

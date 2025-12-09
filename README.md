@@ -22,7 +22,6 @@ The workflow starts from a real collision dataset (energy, momentum, jet directi
 - **Preprocessing included**:
   - Invariant mass calculation of the two leading jets
   - Missing value handling
-  - Corrupt row filtering
   - Removal of columns with too many NaNs
   - Creation of derived variables
   

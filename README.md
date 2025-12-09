@@ -2,39 +2,39 @@
 
 ## Project Overview
 
-Questo progetto implementa una pipeline completa di Machine Learning applicata alla fisica delle alte energie (HEP), con l’obiettivo di classificare eventi multi-jet come **Signal** o **Background**.
+This project implements a complete Machine Learning pipeline applied to High-Energy Physics (HEP), with the aim of classifying multi-jet events as **Signal** or **Background**.
 
-Il workflow parte da un dataset reale di collisioni (energia, momento, direzioni dei jet), applica un preprocessing fisico rigoroso (calcolo delle masse invarianti, filtraggio outlier, rimozione variabili corrotte), quindi costruisce una pipeline ML comprendente:
+The workflow starts from a real collision dataset (energy, momentum, jet directions), applies rigorous physical preprocessing (invariant mass calculation, outlier filtering, corrupt variable removal), then builds an ML pipeline comprising:
 
-- Preparazione del dataset e feature engineering
-- Bilanciamento della classe tramite *SMOTE*
-- Normalizzazione e trasformazioni numeriche
-- PCA per riduzione dimensionale
-- Hyperparameter tuning tramite **Nested Cross-Validation**
-- Classificazione con diversi modelli scikit-learn
+- Dataset preparation and feature engineering
+- Class balancing via SMOTE
+- Normalization and numerical transformations
+- PCA for dimensionality reduction
+- Hyperparameter tuning via Nested Cross-Validation
+- Classification with various scikit-learn models
 
 ---
 
 ## Dataset
 
-- **Tipo:** eventi multi-jet di fisica delle particelle  
-- **Formato:** CSV con centinaia di variabili cinematiche (momenti, energie, angoli)  
-- **Preprocessing incluso:**  
-  - Calcolo massa invariante dei due jet principali  
-  - Gestione valori mancanti  
-  - Filtraggio righe corrotte  
-  - Rimozione colonne con troppi NaN  
-  - Creazione variabili derivate  
-
-Il dataset viene caricato direttamente dal notebook.
+- **Type**: Multi-jet particle physics events
+- **Format**: CSV with hundreds of kinematic variables (momenta, energies, angles)
+- **Preprocessing included**:
+  - Invariant mass calculation of the two leading jets
+  - Missing value handling
+  - Corrupt row filtering
+  - Removal of columns with too many NaNs
+  - Creation of derived variables
+  
+The dataset is loaded directly from the notebook.
 
 ---
 
 ## Technical Architecture
 
-### 1. Preprocessing Fisico
+### 1. Physical Preprocessing
 
-- Calcolo massa invariante:
+- Invariant mass calculation:
   ```python
   E = E1 + E2
   px = px1 + px2
@@ -42,11 +42,12 @@ Il dataset viene caricato direttamente dal notebook.
   pz = pz1 + pz2
   mass = np.sqrt(E**2 - (px**2 + py**2 + pz**2))
   ```
-- Eliminazione eventi incompleti
-- Reset dell’indice e costruzione DataFrame pulito
+- Elimination of incomplete events
+- Index reset and clean DataFrame construction
 
-### 2. Pipeline di Machine Learning
-L’intera pipeline è costruita con scikit-learn:
+### 2. Machine Learning Pipeline
+The entire pipeline is built with scikit-learn:
+
 ```python
 Pipeline([
     ('scaler', StandardScaler()),
@@ -54,32 +55,36 @@ Pipeline([
     ('classifier', SVC())
 ])
 ```
-La pipeline è annidata in uno schema completo con sampler opzionale:
-- Nessun bilanciamento
+The pipeline is nested in a complete schema with optional sampler:
+
+- No balancing
 - SMOTE
 - Random undersampling
 
 ### 3. Nested Cross-Validation
-Per garantire una stima non ottimistica delle prestazioni finali:
-- Outer CV → stima delle performance generalizzate
-- Inner CV → ricerca migliori iperparametri
-Questo approccio evita leakage e overfitting durante il tuning.
+
+To ensure a non-optimistic estimate of final performance:
+- Outer CV → generalized performance estimation
+- Inner CV → search for best hyperparameters
+
+This approach avoids leakage and overfitting during tuning.
 
 ---
 
 ## Results and Analysis
 
-I risultati ottenuti includono:
-- Migliore classificazione con modelli non lineari (SVM, Random Forest)
-- Riduzione dimensionale efficace con PCA (spiega ~80% della varianza)
-- SMOTE migliora la recall della classe minoritaria
-- Nested CV fornisce stime stabili e non gonfiate
+The obtained results include:
 
-Il notebook mostra inoltre:
+- Better classification with non-linear models (SVM, Random Forest)
+- Effective dimensionality reduction with PCA (explains ~80% of variance)
+- SMOTE improves the recall of the minority class
+- Nested CV provides stable and non-inflated estimates
+
+The notebook also displays:
 - Accuracy, Precision, Recall, F1
 - Confusion Matrix
-- Confronto modelli con e senza sampling
-- Boxplot delle prestazioni in CV
+- Comparison of models with and without sampling
+- Boxplot of CV performance
 
 ---
 
@@ -95,15 +100,15 @@ imblearn
 
 ## Usage
 
-1. Clona il repository:
+1. Clone the repository:
 ```bash
 git clone https://github.com/.../JetsClassificationProject.git
 ```
-2. Installa le dipendenze:
+2. Install the dependences:
 ```bash
 pip install -r requirements.txt
 ```
-3. Avvia il notebook:
+3. Start the notebook:
 ```bash
 jupyter notebook JetsClassificationProject.ipynb
 ```
@@ -112,9 +117,9 @@ jupyter notebook JetsClassificationProject.ipynb
 ## Project Structure
 ```graphql
 .
-├── JetsClassificationProject.ipynb   # Notebook principale con tutta la pipeline
-├── requirements.txt                  # Dipendenze
-└── README.md                         # Documentazione del progetto
+├── JetsClassificationProject.ipynb
+├── requirements.txt
+└── README.md
 ```
 
 --- 

@@ -25,7 +25,7 @@ The workflow starts from a real collision dataset taken from Kaggle `https://www
 
   - “Razor” variables (Advanced Physics):
     - 𝑀𝑅: An estimate of the overall mass scale. If the produced particles had no mass, this value would correspond to the mass of the heavy “parent” particle.
-    - R^2: A dimensionless variable that quantifies how the energy is distributed and how much imbalance exists between visible and invisible particles.
+    - $R^2$: A dimensionless variable that quantifies how the energy is distributed and how much imbalance exists between visible and invisible particles.
       
   - Jet kinematics:
   Megajets (𝐸,𝑃𝑥,𝑃𝑦,𝑃𝑧): The four-momentum vectors (energy and momentum) of the two main jet groupings (leading and subleading megajet).
@@ -33,7 +33,8 @@ The workflow starts from a real collision dataset taken from Kaggle `https://www
   - Global metrics:
   Includes 𝐻𝑇 (scalar sum of transverse momenta), MET (missing transverse energy), and the count of jets (nJets) and jets originating from bottom quarks (nBJets).
 
-
+- Originl aim of the experiment:
+  Detection of invisible particles: Supersymmetry predicts the existence of particles that do not interact with the detector (such as potential Dark Matter candidates). Physicists use MET (Missing Transverse Energy) and the variable $R^2$ to infer the presence of these invisible particles by observing the energy imbalance in the event.
 
 - **Preprocessing included**:
   - Invariant mass calculation of the two leading jets

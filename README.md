@@ -3,9 +3,9 @@
 ## Project Overview
 
 This project implements a complete Machine Learning pipeline applied to High-Energy Physics (HEP), with the aim of predicting the `nJets` column, the number of jets with transverse momentum above 40 GeV. To focus better on a binary classification project rather than addressing the challenges of a complicated and highly unbalanced multiclass classification problem, I assigned label 0 to events with 2 nJets, while label 1 to events with nJets ≥ 3.
-.
 
-The workflow starts from a real collision dataset (energy, momentum, jet directions), applies rigorous physical preprocessing (invariant mass calculation, outlier filtering, corrupt variable removal), then builds an ML pipeline comprising:
+
+The workflow starts from a real collision dataset taken from Kaggle `https://www.kaggle.com/datasets/fedesoriano/multijet-primary-dataset`, applies rigorous physical preprocessing, then builds an ML pipeline comprising:
 
 - Dataset preparation and feature engineering
 - Class balancing via SMOTE
@@ -18,8 +18,23 @@ The workflow starts from a real collision dataset (energy, momentum, jet directi
 
 ## Dataset
 
-- **Type**: Multi-jet particle physics events
-- **Format**: CSV with hundreds of kinematic variables (momenta, energies, angles)
+- The file is structured to provide essential kinematic information for each collision event. The 17 columns can be grouped into three main categories:
+
+  - Event identifiers:
+  Run, Lumi, Event: These uniquely identify each recorded collision over time.
+
+  - “Razor” variables (Advanced Physics):
+    - 𝑀𝑅: An estimate of the overall mass scale. If the produced particles had no mass, this value would correspond to the mass of the heavy “parent” particle.
+    - 𝑅^2: A dimensionless variable that quantifies how the energy is distributed and how much imbalance exists between visible and invisible particles.
+      
+  - Jet kinematics:
+  Megajets (𝐸,𝑃𝑥,𝑃𝑦,𝑃𝑧): The four-momentum vectors (energy and momentum) of the two main jet groupings (leading and subleading megajet).
+
+  - Global metrics:
+  Includes 𝐻𝑇 (scalar sum of transverse momenta), MET (missing transverse energy), and the count of jets (nJets) and jets originating from bottom quarks (nBJets).
+
+
+
 - **Preprocessing included**:
   - Invariant mass calculation of the two leading jets
   - Missing value handling

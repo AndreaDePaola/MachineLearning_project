@@ -120,7 +120,7 @@ imblearn
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/.../JetsClassificationProject.git
+git clone https://github.com/AndreaDePaola/MachineLearning_project.git
 ```
 2. Install the dependences:
 ```bash

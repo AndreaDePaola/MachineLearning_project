@@ -67,21 +67,17 @@ The dataset is loaded directly from the notebook.
 The entire pipeline is built with scikit-learn:
 
 ```python
-Pipeline([
-    ('scaler', StandardScaler()),
-    ('dim_reduction', PCA(n_components=0.8)),
+best_model = IMBPipeline([
+    ('transformation', final_transformation),
+    ('sampler', SMOTE(random_state=42, sampling_strategy='minority')),
+    ('dim_reduction', None),
     ('classifier', SVC())
 ])
 ```
-The pipeline is nested in a complete schema with optional sampler:
 
-- No balancing
-- SMOTE
-- Random undersampling
 
 ### 3. Nested Cross-Validation
 
-To ensure a non-optimistic estimate of final performance:
 - Outer CV → generalized performance estimation
 - Inner CV → search for best hyperparameters
 
@@ -94,14 +90,13 @@ This approach avoids leakage and overfitting during tuning.
 The obtained results include:
 
 - Better classification with non-linear models (SVM, Random Forest)
-- Effective dimensionality reduction with PCA (explains ~80% of variance)
 - SMOTE improves the recall of the minority class
 - Nested CV provides stable and non-inflated estimates
+- dimensionality reduction is not usefull
 
 The notebook also displays:
 - Accuracy, Precision, Recall, F1
 - Confusion Matrix
-- Comparison of models with and without sampling
 - Boxplot of CV performance
 
 ---

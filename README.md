@@ -126,6 +126,7 @@ jupyter notebook JetsClassificationProject.ipynb
 
 ## License
 The data was taken from the CERN Open Data Portal: `https://opendata.cern.ch/`
+
 The open data are released under the Creative Commons CC0 waiver `https://creativecommons.org/publicdomain/zero/1.0/`.
 
 

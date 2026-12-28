@@ -2,4 +2,8 @@ numpy
 pandas
 matplotlib
 scikit-learn
-imblearn
+imbalanced-learn
+missingno
+mlxtend
+seaborn
+scipy

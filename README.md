@@ -35,7 +35,7 @@ The workflow starts from a real collision dataset taken from Kaggle `https://www
      - MET (missing transverse energy)
      - the count of jets (nJets) and jets originating from bottom quarks (nBJets).
 
-- Originl aim of the experiment:
+- Original aim of the experiment:
   Detection of invisible particles: Supersymmetry predicts the existence of particles that do not interact with the detector (such as potential Dark Matter candidates). Physicists use MET (Missing Transverse Energy) and the variable $R^2$ to infer the presence of these invisible particles by observing the energy imbalance in the event.
 
 - **Preprocessing included**:
@@ -89,10 +89,10 @@ This approach avoids leakage and overfitting during tuning.
 
 The obtained results include:
 
-- Better classification with non-linear models (SVM, Random Forest)
-- SMOTE improves the recall of the minority class
+- Best classifier: SVM with RBF kernel, selected in all 5 outer folds
+- SMOTE is selected in 4 outer folds out of 5
 - Nested CV provides stable and non-inflated estimates
-- dimensionality reduction is not usefull
+- Dimensionality reduction is not useful (never selected)
 
 The notebook also displays:
 - Accuracy, Precision, Recall, F1
@@ -107,7 +107,11 @@ numpy
 pandas
 matplotlib
 scikit-learn
-imblearn
+imbalanced-learn
+missingno
+mlxtend
+seaborn
+scipy
 ```
 ---
 

@@ -98,7 +98,7 @@ The obtained results include:
 The notebook also displays:
 - Accuracy, Precision, Recall, F1
 - Confusion Matrix
-- Boxplot of CV performance
+- Learning and validation curves
 
 ---
 

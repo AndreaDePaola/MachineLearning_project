@@ -7,3 +7,4 @@ missingno
 mlxtend
 seaborn
 scipy
+jupyter

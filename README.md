@@ -41,10 +41,10 @@ The workflow starts from a real collision dataset taken from Kaggle `https://www
 - **Preprocessing included**:
   - Invariant mass calculation of the two leading jets
   - Missing value handling
-  - Removal of columns with too many NaNs
+  - Removal of rows with more than 3 missing values
   - Creation of derived variables
   
-The dataset is loaded directly from the notebook.
+The dataset (`MultiJetRun2010B.csv`) is included in the repository and is loaded directly from the notebook.
 
 ---
 
@@ -89,9 +89,10 @@ This approach avoids leakage and overfitting during tuning.
 
 The obtained results include:
 
-- Best classifier: SVM with RBF kernel, selected in all 5 outer folds
-- SMOTE is selected in 4 outer folds out of 5
-- Nested CV provides stable and non-inflated estimates
+- Best classifier: SVM with RBF kernel, selected in all 5 outer folds (nested CV: weighted F1 0.854)
+- The nested CV selects no oversampling, because it optimizes the weighted F1. After tuning (C = 100, gamma = 0.01), SMOTE gives the best cross-validated scores and finds more events of the minority class: recall 0.756 against 0.723 without it
+- Final model on the test set: accuracy 0.873; for the minority class precision 0.882, recall 0.742, F1 0.806. Lowering the decision threshold to -0.2 brings the recall to 0.790 and the F1 to 0.817
+- Nested CV provides stable and non-inflated estimates: the test set confirms them
 - Dimensionality reduction is not useful (never selected)
 
 The notebook also displays:
@@ -121,8 +122,11 @@ scipy
 ```bash
 git clone https://github.com/AndreaDePaola/MachineLearning_project.git
 ```
-2. Install the dependences:
+2. Install the dependencies:
 ```bash
+cd MachineLearning_project
+python -m venv .venv
+.venv\Scripts\activate   # Linux / macOS: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 3. Start the notebook:
@@ -135,6 +139,7 @@ jupyter notebook JetsClassificationProject.ipynb
 ```graphql
 .
 ├── JetsClassificationProject.ipynb
+├── MultiJetRun2010B.csv
 ├── requirements.txt
 └── README.md
 ```
